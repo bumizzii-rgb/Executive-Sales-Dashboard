@@ -1,0 +1,229 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Design tokens sourced from UI_DESIGN_SYSTEM.md §2 (color tokens) and §3 (typography).
+  Values are the validated brand-neutral placeholder palette — swap here, nowhere else,
+  when real brand colors are available.
+*/
+:root {
+  --radius: 0.5rem;
+
+  /* Chart chrome & ink — UI_DESIGN_SYSTEM.md §2.1 */
+  --background: #f9f9f7; /* page plane */
+  --foreground: #0b0b0b; /* primary ink */
+  --card: #fcfcfb; /* chart/card surface */
+  --card-foreground: #0b0b0b;
+  --popover: #fcfcfb;
+  --popover-foreground: #0b0b0b;
+  --muted: #f0efec;
+  --muted-foreground: #898781;
+  --border: rgba(11, 11, 11, 0.1);
+  --input: rgba(11, 11, 11, 0.1);
+
+  /* Categorical slot 1 (blue) as primary — UI_DESIGN_SYSTEM.md §2.2 */
+  --primary: #2a78d6;
+  --primary-foreground: #ffffff;
+  --secondary: #e1e0d9; /* gridline, used as neutral secondary surface */
+  --secondary-foreground: #0b0b0b;
+  --accent: #e1e0d9;
+  --accent-foreground: #0b0b0b;
+
+  /* Status palette — UI_DESIGN_SYSTEM.md §2.5 (fixed, never themed) */
+  --destructive: #d03b3b;
+  --destructive-foreground: #ffffff;
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+
+  --ring: #2a78d6;
+
+  /* Categorical chart palette — UI_DESIGN_SYSTEM.md §2.2, fixed order, never cycled */
+  --chart-1: #2a78d6; /* blue */
+  --chart-2: #1baf7a; /* aqua */
+  --chart-3: #eda100; /* yellow */
+  --chart-4: #008300; /* green */
+  --chart-5: #4a3aa7; /* violet */
+  --chart-6: #e34948; /* red */
+  --chart-7: #e87ba4; /* magenta */
+  --chart-8: #eb6834; /* orange */
+}
+
+.dark {
+  --background: #0d0d0d;
+  --foreground: #ffffff;
+  --card: #1a1a19;
+  --card-foreground: #ffffff;
+  --popover: #1a1a19;
+  --popover-foreground: #ffffff;
+  --muted: #2c2c2a;
+  --muted-foreground: #898781;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.1);
+
+  --primary: #3987e5;
+  --primary-foreground: #ffffff;
+  --secondary: #2c2c2a;
+  --secondary-foreground: #ffffff;
+  --accent: #2c2c2a;
+  --accent-foreground: #ffffff;
+
+  --destructive: #d03b3b;
+  --destructive-foreground: #ffffff;
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+
+  --ring: #3987e5;
+
+  --chart-1: #3987e5;
+  --chart-2: #199e70;
+  --chart-3: #c98500;
+  --chart-4: #008300;
+  --chart-5: #9085e9;
+  --chart-6: #e66767;
+  --chart-7: #d55181;
+  --chart-8: #d95926;
+}
+
+@theme inline {
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", sans-serif; /* UI_DESIGN_SYSTEM.md §3 */
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-status-good: var(--status-good);
+  --color-status-warning: var(--status-warning);
+  --color-status-serious: var(--status-serious);
+  --color-status-critical: var(--status-critical);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  /* Subtle ambient glow behind the app shell — decorative only (very low
+     alpha), premium-dashboard depth cue for the dark theme. Doesn't touch
+     --background, so text contrast is unaffected. */
+  .dark body {
+    background-image:
+      radial-gradient(
+        ellipse 60% 40% at 15% -10%,
+        rgba(59, 130, 246, 0.1),
+        transparent
+      ),
+      radial-gradient(
+        ellipse 60% 40% at 100% 0%,
+        rgba(168, 85, 247, 0.08),
+        transparent
+      );
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  /* Global reduced-motion switch — catches every animation/transition in the
+     app (tw-animate-css's, the custom keyframes below, hover transitions),
+     not just the ones added for this system. One rule, not scattered
+     per-component media queries. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Animation & Loading System — shared keyframes/utilities used by Reveal,
+   Skeleton, ChartTooltip, and the toast system. Durations sit in the
+   250–350ms "premium SaaS" band (Power BI/Stripe/Linear/Vercel), never
+   longer, per the brief's "subtle, not flashy" direction. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fade-in 250ms ease-out both;
+  }
+  .animate-fade-slide-up {
+    animation: fade-slide-up 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .animate-shimmer {
+    background-image: linear-gradient(
+      100deg,
+      var(--muted) 30%,
+      color-mix(in oklab, var(--muted) 50%, var(--foreground)) 50%,
+      var(--muted) 70%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+}

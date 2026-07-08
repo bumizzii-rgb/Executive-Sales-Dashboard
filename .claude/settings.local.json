@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(dataviz)",
+      "Skill(dataviz:*)",
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(node -e ' *)",
+      "Bash(pkill -f \"vite\")",
+      "Bash(rm -f /tmp/check-layout.js /tmp/verify-ranking.js /tmp/verify-ranking-mobile2.js)",
+      "Bash(pkill -f \"node.*vite\")",
+      "Bash(rm -f /tmp/verify-ranking2.js)",
+      "Bash(rm -f /tmp/verify-sheets.js /tmp/verify-sections.js)",
+      "Bash(taskkill //F //IM node.exe //T)",
+      "Bash(find src/hooks -type f)",
+      "Bash(cat src/hooks/useTheme.ts)",
+      "Bash(cat src/hooks/useTheme.tsx)"
+    ],
+    "additionalDirectories": [
+      "\\tmp"
+    ]
+  }
+}
