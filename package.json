@@ -11,13 +11,22 @@
     "format": "prettier --write ."
   },
   "license": "UNLICENSED",
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "^11.9.0",
-      "onFail": "download"
-    }
+ {
+  "name": "executive-sales-dashboard",
+  "version": "0.1.0",
+  "description": "Monthly executive sales reporting dashboard",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write ."
   },
+  "license": "UNLICENSED",
+  "type": "module",
+  ...
+}
   "type": "module",
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
