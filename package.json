@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "description": "Monthly executive sales reporting dashboard",
   "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -10,24 +12,6 @@
     "lint": "eslint .",
     "format": "prettier --write ."
   },
-  "license": "UNLICENSED",
- {
-  "name": "executive-sales-dashboard",
-  "version": "0.1.0",
-  "description": "Monthly executive sales reporting dashboard",
-  "private": true,
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview",
-    "lint": "eslint .",
-    "format": "prettier --write ."
-  },
-  "license": "UNLICENSED",
-  "type": "module",
-  ...
-}
-  "type": "module",
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
     "@supabase/supabase-js": "^2.110.0",
